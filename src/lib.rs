@@ -12,7 +12,6 @@ pub struct Buffer {
     // change: no capacity! the vec has one already
 }
 
-// TODO: generic?
 impl Buffer {
     /// create buffer with given capacity
     pub fn with_capacity(capacity: usize) -> Buffer {
@@ -31,6 +30,14 @@ impl Buffer {
             buf: data.to_owned(),
             start: 0,
             end: data.len(),
+        }
+    }
+
+    pub fn from_backing_vec(vec: Vec<u8>) -> Buffer {
+        Buffer {
+            buf: vec,
+            start: 0,
+            end: 0,
         }
     }
 
@@ -71,7 +78,12 @@ impl Buffer {
             panic!("attempted to consume more data than available");
         }
         self.start += count;
-        // change: does not shift()
+
+        // change: does not shift() unless empty
+        if self.empty() {
+            self.reset();
+        }
+
         count
     }
 
