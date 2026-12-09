@@ -2,4 +2,5 @@
 
 **WARNING**: This crate does *NOT* implement a circular buffer.
 
-Almost drop-in replacement for the `circular` crate.
+Partial replacement for the `circular` crate. Reader/writer must manually
+shift when appropriate.
